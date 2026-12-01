@@ -1,7 +1,7 @@
 """Paradigma funcional: análisis de lecturas con funciones PURAS.
 
 Reglas: sin variables globales, sin modificar los argumentos, sin print().
-Equipo: ______________________________   Grupo: ________
+Equipo: Angel Alain Corona Avila - Axel Yael Cruz Cruz - Galia Gomez Lopez - Erick Emanuel Romero Mejia   Grupo: A1
 """
 from dataclasses import replace
 from functools import reduce
