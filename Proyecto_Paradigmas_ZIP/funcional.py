@@ -8,49 +8,60 @@ from functools import reduce
 
 
 def solo_tipo(tipo, lecturas):
-    """RF-FP-1: tupla con las lecturas de ese tipo (usa filter)."""
-    raise NotImplementedError
-
+    return tuple(filter(lambda lec: lec.tipo == tipo, lecturas))
 
 def valores(lecturas):
-    """RF-FP-1: tupla con los valores numéricos (usa map)."""
-    raise NotImplementedError
-
+    return tuple(map(lambda lec: lec.valor, lecturas))
 
 def promedio(numeros):
-    """RF-FP-2: promedio usando reduce. Si la colección está vacía regresa 0.0."""
-    raise NotImplementedError
-
+    lista = tuple(numeros)
+    if len(lista) == 0:
+        return 0.0
+    suma = reduce(lambda acc, n: acc + n, lista)
+    return suma / len(lista)
 
 def crear_umbral(minimo=None, maximo=None):
-    """RF-FP-3: CLOSURE. Regresa una función f(valor) que es True cuando el
-    valor está fuera de [minimo, maximo]. Un límite None se ignora."""
-    raise NotImplementedError
-
+    def dentro_de_rango(valor):
+        if minimo is not None and valor < minimo:
+            return True
+        if maximo is not None and valor > maximo:
+            return True
+        return False
+    return dentro_de_rango
 
 def detectar_alertas(lecturas, reglas):
-    """RF-FP-4: `reglas` es un dict {tipo: función}. Regresa una tupla con las
-    lecturas cuya regla (según su tipo) devuelve True."""
-    raise NotImplementedError
-
-
+    return tuple(
+        l for l in lecturas 
+        if l.tipo in reglas and reglas[l.tipo](l.valor)
+    )
+    
 def componer(*funciones):
-    """RF-FP-5: función de orden superior. componer(f, g)(x) == g(f(x))."""
-    raise NotImplementedError
-
+    def aplicada(dato):
+        actual = dato
+        for funcion in funciones:
+            actual = funcion(actual)
+        return actual
+    return aplicada
 
 def a_fahrenheit(celsius):
-    """RF-FP-6: °F = °C * 9 / 5 + 32."""
-    raise NotImplementedError
-
+    return celsius * 9/5 + 32
 
 def lecturas_en_fahrenheit(lecturas):
-    """RF-FP-6: tupla NUEVA donde las temperaturas se convierten a °F
-    (usa dataclasses.replace; las lecturas originales no cambian)."""
-    raise NotImplementedError
-
+    return tuple(
+        replace(lec, valor=a_fahrenheit(lec.valor)) if lec.tipo == "temperatura" else lec 
+                for lec in lecturas)
 
 def resumen_por_tipo(lecturas):
-    """RF-FP-7: dict {tipo: {"n","promedio","maximo","minimo"}} (promedio con
-    round(..., 2)), ordenado por tipo. Construye el dict con una comprensión."""
-    raise NotImplementedError
+    tipos = sorted({n.tipo for n in lecturas})
+    resumen = {}
+    
+    for tipo in tipos:
+        val = tuple(n.valor for n in lecturas if n.tipo == tipo)
+        total = sum(val)
+        resumen[tipo] = {
+            "cantidad": len(val),
+            "promedio": total / len(val) if val else 0.0,
+            "min": min(val),
+            "max": max(val),
+        }
+    return resumen
