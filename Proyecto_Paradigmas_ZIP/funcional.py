@@ -5,6 +5,7 @@ Equipo: Angel Alain Corona Avila - Axel Yael Cruz Cruz - Galia Gomez Lopez - Eri
 """
 from dataclasses import replace
 from functools import reduce
+from functools import partial #Utilizado para el requerimiento RF-FP-8
 
 
 def solo_tipo(tipo, lecturas):
@@ -59,9 +60,20 @@ def resumen_por_tipo(lecturas):
         val = tuple(n.valor for n in lecturas if n.tipo == tipo)
         total = sum(val)
         resumen[tipo] = {
-            "cantidad": len(val),
-            "promedio": total / len(val) if val else 0.0,
-            "min": min(val),
-            "max": max(val),
+            "n": len(val),
+            "promedio": round(total / len(val) if val else 0.0, 2),
+            "minimo": min(val),
+            "maximo": max(val),
         }
     return resumen
+
+#RF-FP-08
+#la funcion solo tipo espera dos argumentos, con partial se "congela" el primero (tipo) y crea una función que solo crea el segundo (lecturas)
+#componer encadena funciones de izq. a der. Por lo que partial devuelve una tupla solo con lecturas, valores recibe la tupla y regresa una tupla con float
+#promedio recibe esa tupla y regresa el promedio o 0.0
+#No modifica "lecturas"
+def promedio_de(tipo):
+    return componer(partial(solo_tipo, tipo), valores, promedio)
+
+
+

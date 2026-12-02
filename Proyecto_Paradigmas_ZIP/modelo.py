@@ -115,7 +115,16 @@ class SensorHumedad(Sensor):
             raise LecturaInvalidaError(self.sensor_id, valor)
         return val
 
+#RF-00-8 SensorLuz
+class SensorLuz(Sensor):
+    TIPO: str = "luz"
+    UNIDAD: str = "lux"
 
+    def validar (self, valor: float) -> float:
+        val = float(valor)
+        if not (0.0 <= val <= 10000.0):
+            raise LecturaInvalidaError(self.sensor_id, valor)
+        return val
 # ------------------------------------------------------------------ actuadores
 # RF-OO-4: Actuador con estado privado y propiedad de solo lectura `encendido`.
 class Actuador:
