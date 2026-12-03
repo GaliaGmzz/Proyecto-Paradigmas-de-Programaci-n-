@@ -1,15 +1,31 @@
 """Paradigma orientado a eventos: bus de eventos (publicar / suscribir).
 
-Equipo: ______________________________   Grupo: ________
+Equipo:  Angel Alain Corona Avila\nAxel Yael Cruz Cruz\nGalia Gomez Lopez\nErick Emanuel Romero Mejia  Grupo: A1
 """
 
-
 class EventBus:
-    """RF-EV-1:
-    - suscribir(evento, manejador): registra un callback para ese evento
-    - cancelar(evento, manejador): lo elimina (si no existe, no pasa nada)
-    - publicar(evento, **datos): llama a cada manejador como manejador(**datos),
-      en el orden en que se suscribieron, y regresa cuántos manejadores se ejecutaron
-    - historial: propiedad que regresa una tupla con los nombres de los eventos
-      publicados (aunque no tengan suscriptores)
-    """
+    def __init__(self):
+        self._suscriptores: dict[str, list] = {}
+        self._historial: list[str] = []
+
+    def suscribir(self, evento: str, manejador):
+        if evento not in self._suscriptores:
+            self._suscriptores[evento] = []
+        self._suscriptores[evento].append(manejador)
+
+    def cancelar(self, evento: str, manejador):
+        if evento in self._suscriptores and manejador in self._suscriptores[evento]:
+            self._suscriptores[evento].remove(manejador)
+
+    def publicar(self, evento: str, **datos):
+        self._historial.append(evento)
+        manejadores = list(self._suscriptores.get(evento, []))
+        ejecutados = 0
+        for manejador in manejadores:
+            manejador(**datos)
+            ejecutados +=1
+        return ejecutados
+
+    @property
+    def historial(self):
+        return tuple(self._historial)
