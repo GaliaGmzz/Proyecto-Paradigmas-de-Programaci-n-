@@ -22,13 +22,13 @@ def promedio(numeros):
     return suma / len(lista)
 
 def crear_umbral(minimo=None, maximo=None):
-    def dentro_de_rango(valor):
+    def fuera_de_rango(valor):
         if minimo is not None and valor < minimo:
             return True
         if maximo is not None and valor > maximo:
             return True
         return False
-    return dentro_de_rango
+    return fuera_de_rango
 
 def detectar_alertas(lecturas, reglas):
     return tuple(
@@ -53,19 +53,16 @@ def lecturas_en_fahrenheit(lecturas):
                 for lec in lecturas)
 
 def resumen_por_tipo(lecturas):
-    tipos = sorted({n.tipo for n in lecturas})
-    resumen = {}
-    
-    for tipo in tipos:
-        val = tuple(n.valor for n in lecturas if n.tipo == tipo)
-        total = sum(val)
-        resumen[tipo] = {
-            "n": len(val),
-            "promedio": round(total / len(val) if val else 0.0, 2),
-            "minimo": min(val),
-            "maximo": max(val),
+    return {
+        tipo: {
+            "n": len(vals),
+            "promedio": round(promedio(vals), 2),
+            "maximo": max(vals),
+            "minimo": min(vals),
         }
-    return resumen
+        for tipo in sorted({lec.tipo for lec in lecturas})
+        for vals in [valores(solo_tipo(tipo, lecturas))]
+    }
 
 #RF-FP-08
 #la funcion solo tipo espera dos argumentos, con partial se "congela" el primero (tipo) y crea una función que solo crea el segundo (lecturas)
