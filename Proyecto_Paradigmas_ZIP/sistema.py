@@ -1,20 +1,20 @@
 """Integración: objetos + funciones puras + eventos.
 
-Equipo: ______________________________   Grupo: ________
+Equipo: Angel Alain Corona Avila - Axel Yael Cruz Cruz - Galia Gomez Lopez - Erick Emanuel Romero Mejia   Grupo: A1
 """
 from datos import LECTURAS_SIMULADAS      # noqa: F401  (úsalo al crear los sensores)
 from eventos import EventBus              # noqa: F401
 from funcional import crear_umbral, detectar_alertas   # noqa: F401
 from modelo import (Invernadero, LecturaInvalidaError, Riego, SensorHumedad,  # noqa: F401
-                    SensorTemperatura, Ventilador)
+                    SensorTemperatura, Ventilador, SensorLuz)
 
-# TODO RF-EV-3: reglas de alerta (crear_umbral):
-#   temperatura -> alerta si pasa de 32 °C      humedad -> alerta si baja de 40 %
+# Reglas de alerta: temperatura > 32 °C, humedad < 40 %
+LECTURAS_LUZ_SIMULADAS = [450.0, 520.0, 610.0, 580.0, 490.0, 510.0, 600.0]
 REGLAS = {
     "temperatura": crear_umbral(maximo=32),
     "humedad": crear_umbral(minimo=40),
+    "luz": crear_umbral(minimo=200, maximo=1200),
 }
-
 
 def construir_sistema():
    """RF-EV-2 y RF-EV-3. Debe regresar la tupla (invernadero, bus, estado)."""
@@ -24,6 +24,12 @@ def construir_sistema():
    )
    invernadero.agregar_sensor(
       SensorHumedad("H1", "Sección A", LECTURAS_SIMULADAS["H1"])
+
+   )
+
+   invernadero.agregar_sensor(
+        SensorLuz("L1", "Sección A", LECTURAS_LUZ_SIMULADAS)
+    
    )
    invernadero.agregar_actuador(Ventilador("ventilador"))
    invernadero.agregar_actuador(Riego("riego"))
