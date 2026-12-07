@@ -64,13 +64,10 @@ def resumen_por_tipo(lecturas):
         for vals in [valores(solo_tipo(tipo, lecturas))]
     }
 
-#RF-FP-08
-#la funcion solo tipo espera dos argumentos, con partial se "congela" el primero (tipo) y crea una función que solo crea el segundo (lecturas)
-#componer encadena funciones de izq. a der. Por lo que partial devuelve una tupla solo con lecturas, valores recibe la tupla y regresa una tupla con float
-#promedio recibe esa tupla y regresa el promedio o 0.0
-#No modifica "lecturas"
+# RF-FP-8
+# partial(solo_tipo, tipo) "congela" el tipo y devuelve una FUNCIÓN que solo espera `lecturas`.
+# componer encadena de izquierda a derecha: solo_tipo -> valores -> promedio.
+# solo_tipo regresa una tupla de lecturas, valores regresa una tupla de float y
+# promedio regresa el promedio (o 0.0 si está vacía). No modifica "lecturas".
 def promedio_de(tipo):
     return componer(partial(solo_tipo, tipo), valores, promedio)
-
-
-
